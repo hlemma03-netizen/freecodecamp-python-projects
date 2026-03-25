@@ -37,14 +37,14 @@ class Category:
 
 
 def create_spend_chart(categories):
-    
+    # Calculate total spent per category (withdrawals only)
     spent = []
     for cat in categories:
         total = sum(-item["amount"] for item in cat.ledger if item["amount"] < 0)
         spent.append(total)
     
     total_spent = sum(spent)
-    percentages = [int((amount / total_spent) * 100 // 10) * 10 for amount in spent]  
+    percentages = [int((amount / total_spent) * 100 // 10) * 10 for amount in spent]  # round down to nearest 10
 
     chart = "Percentage spent by category\n"
     for i in range(100, -1, -10):
@@ -55,10 +55,10 @@ def create_spend_chart(categories):
     
     chart += "    " + "-" * (len(categories) * 3 + 1) + "\n"
 
-    
+    # Get the longest category name
     max_len = max(len(cat.name) for cat in categories)
 
-    
+    # Build category names vertically
     for i in range(max_len):
         chart += "     "
         for cat in categories:
@@ -71,3 +71,10 @@ def create_spend_chart(categories):
 
     return chart
 
+food = Category('Food')
+food.deposit(1000, 'initial deposit')
+food.withdraw(10.15, 'groceries')
+food.withdraw(15.89, 'restaurant and more food for dessert')
+clothing = Category('Clothing')
+food.transfer(50, clothing)
+print(food)
